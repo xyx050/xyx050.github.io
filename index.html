@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yixian Xu (许一先)</title>
+  <meta
+    name="description"
+    content="Yixian Xu is a Ph.D. student in Machine Learning at Peking University researching generative models, diffusion models, reinforcement learning for diffusion, and geometric deep learning."
+  />
+  <meta name="author" content="Yixian Xu" />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4068'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-weight='500' fill='%23FAF9F6' letter-spacing='-1'%3EYX%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts: Editorial Serif + Humanist Sans + Mono (with fast local fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Subtle top reading progress hairline -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Yixian Xu Home">
+        <span class="brand-monogram" aria-hidden="true">YX</span>
+        <span class="brand-name">Yixian Xu</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#news" class="nav-link">News</a>
+        <a href="#publications" class="nav-link">Publications</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#awards" class="nav-link">Awards</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Uncomment once a redacted public CV PDF is ready:
+        <a
+          href="assets/Yixian_Xu_CV_public.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cv-pill"
+          title="Open CV (PDF)"
+        >
+          <span>CV</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+        -->
+
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Switch light / dark theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#news" class="mobile-nav-link">News</a>
+      <a href="#publications" class="mobile-nav-link">Publications</a>
+      <a href="#experience" class="mobile-nav-link">Experience</a>
+      <a href="#awards" class="mobile-nav-link">Awards</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO / ABOUT ==================== -->
+    <section id="about" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Yixian Xu <span class="hero-name-zh">(许一先)</span></h1>
+
+          <div class="hero-bio">
+            <p>
+              I am a 3rd-year Ph.D. student in Machine Learning at the
+              School of Intelligence Science and Technology, Peking University,
+              advised by
+              <a href="https://dihe-pku.github.io/" target="_blank" rel="noopener noreferrer">Prof. Di He</a>.
+              Previously, I received my B.S. in Information and Computing Science with a minor in Physics
+              from the School of EECS, Peking University.
+            </p>
+            <p>
+              My research focuses on generative models, diffusion models,
+              and reinforcement learning. Currently, I am working on agentic RL at
+              ByteDance Seed. Previously, I worked on reinforcement learning for
+              text-to-image and image editing diffusion models in the Qwen-Image Team,
+              and interned in the Machine Learning Group at Microsoft Research Asia.
+            </p>
+            <p class="hero-contact-note">
+              I am always open to research discussions and collaborations—feel free to reach out via email.
+            </p>
+          </div>
+
+          <div class="hero-links" aria-label="Contact and academic profiles">
+            <div class="email-group">
+              <a href="mailto:yixianxu050@gmail.com" class="link-pill link-pill-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>yixianxu050@gmail.com</span>
+              </a>
+              <button
+                type="button"
+                class="copy-email-btn"
+                id="copyEmailBtn"
+                data-email="yixianxu050@gmail.com"
+                title="Copy email address"
+                aria-label="Copy email address"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+            </div>
+
+            <a
+              href="https://scholar.google.com/citations?user=MQ-y1CgAAAAJ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-pill"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span>Google Scholar</span>
+            </a>
+
+            <a
+              href="https://github.com/xyx050"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-pill"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- Uncomment once a redacted public CV PDF is ready:
+            <a
+              href="assets/Yixian_Xu_CV_public.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-pill"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span>CV</span>
+            </a>
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEWS ==================== -->
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">01</span>
+          <h2 class="section-title">News</h2>
+        </div>
+
+        <ul class="news-list" id="newsList">
+          <li class="news-item">
+            <time class="news-date">2026</time>
+            <div class="news-body">
+              <span class="news-dot news-dot-accent" aria-hidden="true"></span>
+              <p>
+                Our paper
+                <a href="#pub-pathspace" class="inline-jump"><em>Designing Reinforcement Learning for Diffusion Models: A Unified Path-Space View</em></a>
+                is accepted to <strong>NeurIPS 2026</strong>!
+                <a href="https://github.com/xyx050/DesigningDiffusionRL" target="_blank" rel="noopener noreferrer" class="news-inline-tag">Code</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="news-item">
+            <time class="news-date">2026.06</time>
+            <div class="news-body">
+              <span class="news-dot news-dot-teal" aria-hidden="true"></span>
+              <p>
+                Released the
+                <a href="#pub-qwen-rl" class="inline-jump"><strong>Qwen-Image-2.0-RL Technical Report</strong></a>,
+                achieving Elo ratings of <strong>1193 (+78)</strong> in Text-to-Image Arena and <strong>1349 (+93)</strong> in Image Edit Arena.
+              </p>
+            </div>
+          </li>
+
+          <li class="news-item">
+            <time class="news-date">2026.05</time>
+            <div class="news-body">
+              <span class="news-dot news-dot-teal" aria-hidden="true"></span>
+              <p>
+                Released the
+                <a href="#pub-qwen2" class="inline-jump"><strong>Qwen-Image-2.0 Technical Report</strong></a>—ranked
+                <strong>#9 on LMArena</strong> (April 22, 2026).
+              </p>
+            </div>
+          </li>
+
+          <li class="news-item">
+            <time class="news-date">2026</time>
+            <div class="news-body">
+              <span class="news-dot news-dot-prestige" aria-hidden="true"></span>
+              <p>
+                Two co-first-author papers accepted to <strong>ICLR 2026</strong>:
+                <a href="#pub-quotient" class="inline-jump"><em>Quotient-Space Diffusion Model</em></a>
+                (<strong class="text-prestige">Oral Presentation, Top 1.13%</strong>) and
+                <a href="#pub-optloss" class="inline-jump"><em>Diagnosing and Improving Diffusion Models by Estimating the Optimal Loss Value</em></a>
+                (<strong class="text-prestige">Top 2%</strong>).
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== PUBLICATIONS ==================== -->
+    <section id="publications" class="section reveal">
+      <div class="container">
+        <div class="section-header pub-section-header">
+          <div class="section-title-group">
+            <span class="section-index" aria-hidden="true">02</span>
+            <h2 class="section-title">Selected Publications</h2>
+            <span class="equal-note">* denotes equal contribution</span>
+          </div>
+
+          <div class="pub-filters" role="tablist" aria-label="Filter publications">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+              All <span class="filter-count">7</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="conference" role="tab" aria-selected="false">
+              Conference <span class="filter-count">5</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="report" role="tab" aria-selected="false">
+              Tech Reports <span class="filter-count">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Conference Papers Group -->
+        <div class="pub-group" data-group="conference">
+          <h3 class="pub-group-label">Conference Papers</h3>
+
+          <div class="pub-list">
+            <!-- Paper 1: NeurIPS 2026 -->
+            <article class="pub-card" id="pub-pathspace" data-category="conference" data-topic="diffusion-rl">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="pathspace" aria-label="Animated path-space diffusion RL visualization"></canvas>
+                  <span class="viz-caption">&nabla;V<sub>t</sub> &middot; &Delta;v<sub>&theta;</sub> (Path Space)</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-neurips">NeurIPS 2026</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2608.14430" target="_blank" rel="noopener noreferrer">
+                    Designing Reinforcement Learning for Diffusion Models: A Unified Path-Space View
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  <strong class="me">Yixian Xu*</strong>, Yuanrui Zhang*, Shengjie Luo, Kaiyuan Gao, Liwei Wang, Di He
+                </p>
+                <p class="pub-tldr">
+                  Derives a continuous-time path-space policy gradient estimator and variance-reduction theorem that unify reverse-trajectory (Flow-GRPO) and forward-matching (AWM, DiffusionNFT) diffusion RL methods, motivating a multi-sample KDE value-gradient estimator and scale-bounded weight families.
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2608.14430" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                  <a href="https://github.com/xyx050/DesigningDiffusionRL" target="_blank" rel="noopener noreferrer" class="pub-btn">Code</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-pathspace" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-pathspace" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-pathspace" hidden>
+                  <p class="drawer-abstract">
+                    Reinforcement learning (RL) post-training provides a direct way to align diffusion models with human preferences and task-specific rewards. However, current RL algorithms for diffusion models remain fragmented: reverse-trajectory methods rely on discretized likelihood ratios, whereas forward-matching methods train on reward-labeled noising versions of the rollout samples. This paper shows that these seemingly different losses arise from a single path-space principle. Starting from the regularized diffusion-RL objective, we use importance sampling between sampling SDEs to obtain an explicit policy-gradient estimator on trajectory space. The estimator contains the stochastic Itô integral underlying Flow-GRPO-type updates; we derive an equivalent variance-reduced value-gradient form that recovers the forward-matching structure of AWM and DiffusionNFT. This identifies the empirical gap between these method families as a variance-reduction effect rather than a difference in RL principle. The derivation yields a unified design space organized by value-gradient estimation, weight functions, and sampling choices. Within this space, we propose a multi-sample KDE value-gradient estimator that reuses rollout groups, together with scale-bounded weight families that retain stable existing recipes while excluding singular ones. Experiments on SD3.5-M and Qwen-Image models validate the variance-reduction explanation and show that the resulting recipe improves over prior diffusion-RL baselines.
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-pathspace" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-pathspace">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-pathspace"><code>@inproceedings{xu2026designing,
+  title     = {Designing Reinforcement Learning for Diffusion Models: A Unified Path-Space View},
+  author    = {Xu, Yixian and Zhang, Yuanrui and Luo, Shengjie and Gao, Kaiyuan and Wang, Liwei and He, Di},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+  eprint    = {2608.14430},
+  archivePrefix = {arXiv}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Paper 2: ICLR 2026 Oral -->
+            <article class="pub-card pub-card-featured" id="pub-quotient" data-category="conference" data-topic="diffusion-theory">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="quotient" aria-label="Animated quotient-space diffusion flow on R2 mod SO(2)"></canvas>
+                  <span class="viz-caption">d<strong>x</strong><sub>t</sub> &in; &#x211D;<sup>2</sup> / SO(2)</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-iclr">ICLR 2026</span>
+                  <span class="distinction-badge">Oral · Top 1.13%</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2604.21809" target="_blank" rel="noopener noreferrer">
+                    Quotient-Space Diffusion Model
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  <strong class="me">Yixian Xu*</strong>, Yusong Wang*, Shengjie Luo, Kaiyuan Gao, Tianyu He, Di He, Chang Liu
+                </p>
+                <p class="pub-tldr">
+                  Constructs diffusion processes intrinsically on quotient spaces via horizontal lifting, allowing arbitrary intra-equivalence-class network outputs while provably recovering the exact symmetric target distribution across molecules and proteins.
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2604.21809" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                  <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ddbc4b54d1167f3c64ec639e388bf555-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                  <a href="https://changliu00.github.io/quotient-space-diffusion/quotient_space_diffusion_model-slides.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn">Slides</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-quotient" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-quotient" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-quotient" hidden>
+                  <p class="drawer-abstract">
+                    Diffusion-based generative models have reformed generative AI, and also enabled new capabilities in the science domain, e.g., fast generation of 3D structures of molecules. In such tasks, there is often a symmetry in the system, identifying elements that can be converted by certain transformations as equivalent. Equivariant diffusion models guarantee a symmetric distribution, but miss the opportunity to make learning easier, while alignment-based simplification attempts fail to preserve the target distribution. In this work, we develop quotient-space diffusion models, a principled generative framework to fully handle and leverage symmetry. By viewing the intrinsic generation process on the quotient space, the exact construction that removes symmetry redundancy, the framework simplifies learning by allowing model output to have an arbitrary intra-equivalence-class movement, while generating the correct symmetric target distribution with guarantee. We instantiate the framework for molecular structure generation which follows SE(3) (rigid-body movement) symmetry. It improves the performance over equivariant diffusion models and outperforms alignment-based methods universally for small molecules and proteins, representing a new framework that surpasses previous symmetry treatments in generative models.
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-quotient" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-quotient">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-quotient"><code>@inproceedings{xu2026quotient,
+  title     = {Quotient-Space Diffusion Models},
+  author    = {Xu, Yixian and Wang, Yusong and Luo, Shengjie and Gao, Kaiyuan and He, Tianyu and He, Di and Liu, Chang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  note      = {Oral Presentation},
+  year      = {2026},
+  eprint    = {2604.21809},
+  archivePrefix = {arXiv}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Paper 3: ICLR 2026 Top 2% -->
+            <article class="pub-card pub-card-featured" id="pub-optloss" data-category="conference" data-topic="diffusion-theory">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="optloss" aria-label="Animated optimal diffusion loss gap diagnostic curve"></canvas>
+                  <span class="viz-caption">J<sub>t</sub>(&theta;) &minus; J<sub>t</sub><sup>*</sup> (Optimal Loss)</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-iclr">ICLR 2026</span>
+                  <span class="distinction-badge">Top 2%</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2506.13763" target="_blank" rel="noopener noreferrer">
+                    Diagnosing and Improving Diffusion Models by Estimating the Optimal Loss Value
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  <strong class="me">Yixian Xu*</strong>, Shengjie Luo*, Liwei Wang, Di He, Chang Liu
+                </p>
+                <p class="pub-tldr">
+                  Derives the closed-form optimal diffusion training loss and scalable sub-sampling estimators, yielding an optimal-loss-guided training schedule (up to 25% FID improvement) and cleaner neural scaling laws across 120M–1.5B models.
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2506.13763" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                  <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/d8f17478f594f0e22df4bb0260406c09-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn">PDF</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-optloss" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-optloss" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-optloss" hidden>
+                  <p class="drawer-abstract">
+                    Diffusion models have achieved remarkable success in generative modeling. Despite more stable training, the loss of diffusion models is not indicative of absolute data-fitting quality, since its optimal value is typically not zero but unknown, leading to the confusion between large optimal loss and insufficient model capacity. In this work, we advocate the need to estimate the optimal loss value for diagnosing and improving diffusion models. We first derive the optimal loss in closed form under a unified formulation of diffusion models, and develop effective estimators for it, including a stochastic variant scalable to large datasets with proper control of variance and bias. With this tool, we unlock the inherent metric for diagnosing training quality of mainstream diffusion model variants, and develop a more performant training schedule based on the optimal loss. Moreover, using models with 120M to 1.5B parameters, we find that the power law is better demonstrated after subtracting the optimal loss from the actual training loss, suggesting a more principled setting for investigating the scaling law for diffusion models.
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-optloss" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-optloss">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-optloss"><code>@inproceedings{xu2026diagnosing,
+  title     = {Diagnosing and Improving Diffusion Models by Estimating the Optimal Loss Value},
+  author    = {Xu, Yixian and Luo, Shengjie and Wang, Liwei and He, Di and Liu, Chang},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  eprint    = {2506.13763},
+  archivePrefix = {arXiv}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Paper 4: NeurIPS 2024 -->
+            <article class="pub-card" id="pub-gdb" data-category="conference" data-topic="geometric-science">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="bridge" aria-label="Animated equivariant geometric diffusion bridge"></canvas>
+                  <span class="viz-caption">Doob h-Bridge &middot; SE(3)</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-neurips">NeurIPS 2024</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2410.24220" target="_blank" rel="noopener noreferrer">
+                    Bridging Geometric States via Geometric Diffusion Bridge
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  Shengjie Luo*, <strong class="me">Yixian Xu*</strong>, Di He, Shuxin Zheng, Tie-Yan Liu, Liwei Wang
+                </p>
+                <p class="pub-tldr">
+                  Introduces equivariant diffusion bridges via a modified Doob's <em>h</em>-transform and interconnected bridge chains to model 3D geometric state evolution with exact coupling preservation and trajectory guidance.
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2410.24220" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-gdb" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-gdb" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-gdb" hidden>
+                  <p class="drawer-abstract">
+                    The accurate prediction of geometric state evolution in complex systems is critical for advancing scientific domains such as quantum chemistry and material modeling. Traditional experimental and computational methods face challenges in terms of environmental constraints and computational demands, while current deep learning approaches still fall short in terms of precision and generality. In this work, we introduce the Geometric Diffusion Bridge (GDB), a novel generative modeling framework that accurately bridges initial and target geometric states. GDB leverages a probabilistic approach to evolve geometric state distributions, employing an equivariant diffusion bridge derived by a modified version of Doob's h-transform for connecting geometric states. This tailored diffusion process is anchored by initial and target geometric states as fixed endpoints and governed by equivariant transition kernels. Moreover, trajectory data can be seamlessly leveraged in our GDB framework by using a chain of equivariant diffusion bridges, providing a more detailed and accurate characterization of evolution dynamics. Theoretically, we conduct a thorough examination to confirm our framework's ability to preserve joint distributions of geometric states and capability to completely model the underlying dynamics inducing trajectory distributions with negligible error. Experimental evaluations across various real-world scenarios show that GDB surpasses existing state-of-the-art approaches.
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-gdb" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-gdb">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-gdb"><code>@inproceedings{luo2024bridging,
+  title     = {Bridging Geometric States via Geometric Diffusion Bridge},
+  author    = {Luo, Shengjie and Xu, Yixian and He, Di and Zheng, Shuxin and Liu, Tie-Yan and Wang, Liwei},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  eprint    = {2410.24220},
+  archivePrefix = {arXiv}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Paper 5: ICLR 2023 -->
+            <article class="pub-card" id="pub-transformerm" data-category="conference" data-topic="geometric-science">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="transformerm" aria-label="Animated 2D and 3D molecular Transformer visualization"></canvas>
+                  <span class="viz-caption">2D Graph &oplus; 3D Geom</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-iclr">ICLR 2023</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2210.01765" target="_blank" rel="noopener noreferrer">
+                    One Transformer Can Understand Both 2D &amp; 3D Molecular Data
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  Shengjie Luo, Tianlang Chen*, <strong class="me">Yixian Xu*</strong>, Shuxin Zheng, Tie-Yan Liu, Liwei Wang, Di He
+                </p>
+                <p class="pub-tldr">
+                  Develops Transformer-M, a unified molecular Transformer with dedicated 2D graph and 3D geometric structural channels that jointly trains across modalities and excels on PCQM4Mv2, PDBBind, and QM9.
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2210.01765" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv</a>
+                  <a href="https://github.com/lsj2408/Transformer-M" target="_blank" rel="noopener noreferrer" class="pub-btn">Code</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-transformerm" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-transformerm" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-transformerm" hidden>
+                  <p class="drawer-abstract">
+                    Unlike vision and language data which usually has a unique format, molecules can naturally be characterized using different chemical formulations. One can view a molecule as a 2D graph or define it as a collection of atoms located in a 3D space. For molecular representation learning, most previous works designed neural networks only for a particular data format, making the learned models likely to fail for other data formats. We believe a general-purpose neural network model for chemistry should be able to handle molecular tasks across data modalities. To achieve this goal, in this work, we develop a novel Transformer-based Molecular model called Transformer-M, which can take molecular data of 2D or 3D formats as input and generate meaningful semantic representations. Using the standard Transformer as the backbone architecture, Transformer-M develops two separated channels to encode 2D and 3D structural information and incorporate them with the atom features in the network modules. When the input data is in a particular format, the corresponding channel will be activated, and the other will be disabled. All empirical results show that Transformer-M can simultaneously achieve strong performance on 2D and 3D tasks, suggesting its broad applicability.
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-transformerm" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-transformerm">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-transformerm"><code>@inproceedings{luo2023one,
+  title     = {One Transformer Can Understand Both 2D \&amp; 3D Molecular Data},
+  author    = {Luo, Shengjie and Chen, Tianlang and Xu, Yixian and Zheng, Shuxin and Liu, Tie-Yan and Wang, Liwei and He, Di},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2210.01765},
+  archivePrefix = {arXiv}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Technical Reports Group -->
+        <div class="pub-group" data-group="report">
+          <h3 class="pub-group-label">Technical Reports</h3>
+
+          <div class="pub-list">
+            <!-- Report 1: Qwen-Image-2.0-RL -->
+            <article class="pub-card" id="pub-qwen-rl" data-category="report" data-topic="diffusion-rl">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="qwenrl" aria-label="Animated GRPO RLHF and on-policy distillation visualization"></canvas>
+                  <span class="viz-caption">GRPO + OPD &middot; Velocity Merge</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-report">Tech Report</span>
+                  <span class="metric-badge">Elo 1193 (+78) T2I</span>
+                  <span class="metric-badge">Elo 1349 (+93) Edit</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2606.27608" target="_blank" rel="noopener noreferrer">
+                    Qwen-Image-2.0-RL Technical Report
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  <strong class="me">Yixian Xu*</strong>, Kaiyuan Gao*, Yuxiang Chen*, Yilei Chen, ..., Chenfei Wu
+                </p>
+                <p class="pub-tldr">
+                  Presents a full-parameter GRPO-based RLHF and on-policy distillation (OPD) post-training pipeline with VLM-based composite pointwise reward models, boosting Qwen-Image-2.0 to 1193 Elo (+78) in text-to-image arena and 1349 Elo (+93) in image edit arena.
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2606.27608" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv:2606.27608</a>
+                  <a href="https://arena.ai/leaderboard/text-to-image" target="_blank" rel="noopener noreferrer" class="pub-btn">Arena Leaderboard</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-qwen-rl" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-qwen-rl" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-qwen-rl" hidden>
+                  <p class="drawer-abstract">
+                    We present Qwen-Image-2.0-RL, a post-training pipeline that applies reinforcement learning from human feedback (RLHF) and on-policy distillation (OPD) to improve both the visual quality and instruction-following capability of the Qwen-Image-2.0 diffusion model. To provide reliable reward signals, we construct task-specific composite reward models by fine-tuning vision-language models with a pointwise scoring paradigm and chain-of-thought reasoning. For text-to-image generation, the reward models cover alignment, aesthetics, and portrait fidelity dimensions. For image editing tasks, the reward system addresses instruction-following accuracy and face identity preservation. Building on this reward system, we develop a scalable GRPO-based RL training framework, incorporating a hybrid classifier-free guidance (CFG) strategy to preserve pre-trained knowledge, prompt curation via intra-group reward range filtering, and per-category reward weight calibration. To merge the task-specialized RL policies for T2I and editing, we propose on-policy distillation as the final training stage, which consolidates multiple teachers into a single student model through trajectory-level velocity matching. Extensive evaluation shows that Qwen-Image-2.0-RL achieves 57.84 overall score on Qwen-Image-Bench (+2.61 over the base model), Elo ratings of 1193 in text-to-image arena (+78) and 1349 in image edit arena (+93).
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-qwen-rl" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-qwen-rl">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-qwen-rl"><code>@article{xu2026qwenimage2rl,
+  title   = {Qwen-Image-2.0-RL Technical Report},
+  author  = {Xu, Yixian and Gao, Kaiyuan and Chen, Yuxiang and Chen, Yilei and others and Wu, Chenfei},
+  journal = {arXiv preprint arXiv:2606.27608},
+  year    = {2026}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <!-- Report 2: Qwen-Image-2.0 -->
+            <article class="pub-card" id="pub-qwen2" data-category="report" data-topic="diffusion-rl">
+              <div class="pub-visual-col">
+                <div class="pub-canvas-frame">
+                  <canvas class="pub-canvas" data-viz="qwen2" aria-label="Animated Multimodal Diffusion Transformer denoising visualization"></canvas>
+                  <span class="viz-caption">MMDiT &middot; T2I &cup; Edit</span>
+                </div>
+              </div>
+              <div class="pub-main-col">
+                <div class="pub-meta-badges">
+                  <span class="venue-badge venue-report">Tech Report</span>
+                  <span class="distinction-badge">LMArena #9</span>
+                </div>
+                <h4 class="pub-title">
+                  <a href="https://arxiv.org/abs/2605.10730" target="_blank" rel="noopener noreferrer">
+                    Qwen-Image-2.0 Technical Report
+                  </a>
+                </h4>
+                <p class="pub-authors">
+                  Core contributor: Bing Zhao, Chenfei Wu, ..., <strong class="me">Yixian Xu</strong>, ..., Zikai Zhou
+                </p>
+                <p class="pub-tldr">
+                  An omni-capable visual generation foundation model pairing Qwen3-VL with a Multimodal Diffusion Transformer to unify ultra-long text rendering, native 2K photorealism, and precise image editing—ranking #9 in LMArena (April 22, 2026).
+                </p>
+                <div class="pub-actions">
+                  <a href="https://arxiv.org/abs/2605.10730" target="_blank" rel="noopener noreferrer" class="pub-btn">arXiv:2605.10730</a>
+                  <a href="https://arena.ai/leaderboard/text-to-image" target="_blank" rel="noopener noreferrer" class="pub-btn">Arena Leaderboard</a>
+                  <button type="button" class="pub-btn pub-toggle" data-target="abs-qwen2" aria-expanded="false">Abstract</button>
+                  <button type="button" class="pub-btn pub-toggle" data-target="bib-qwen2" aria-expanded="false">BibTeX</button>
+                </div>
+
+                <div class="pub-drawer" id="abs-qwen2" hidden>
+                  <p class="drawer-abstract">
+                    We present Qwen-Image-2.0, an omni-capable image generation foundation model that unifies high-fidelity image generation and precise image editing within a single integrated framework. Qwen-Image-2.0 couples Qwen3-VL as the condition encoder with a Multimodal Diffusion Transformer for joint condition-target modeling, supported by comprehensive data curation and a customized multi-stage training pipeline. Specifically, Qwen-Image-2.0 enables ultra-long text rendering with instructions of up to 1K tokens, substantially improves multilingual typography, advances high-resolution photorealistic image generation, and follows complex prompts more faithfully across both image generation and editing tasks within a single unified model.
+                  </p>
+                </div>
+
+                <div class="pub-drawer pub-drawer-bib" id="bib-qwen2" hidden>
+                  <div class="bib-header">
+                    <span class="bib-label">BibTeX</span>
+                    <button type="button" class="copy-bib-btn" data-copy-target="bib-code-qwen2">Copy</button>
+                  </div>
+                  <pre class="bib-code" id="bib-code-qwen2"><code>@article{qwen2026qwenimage2,
+  title   = {Qwen-Image-2.0 Technical Report},
+  author  = {Qwen Team},
+  journal = {arXiv preprint arXiv:2605.10730},
+  year    = {2026}
+}</code></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+    <section id="experience" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">03</span>
+          <h2 class="section-title">Experience &amp; Education</h2>
+        </div>
+
+        <div class="exp-edu-grid">
+          <!-- Work / Research Experience -->
+          <div class="timeline-block">
+            <h3 class="subsection-heading">Research Experience</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <div class="timeline-marker timeline-marker-current" aria-hidden="true"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-period">Jul. 2026 – Present</span>
+                </div>
+                <h4 class="timeline-org">ByteDance Seed</h4>
+                <p class="timeline-role">Research Intern</p>
+                <p class="timeline-desc">
+                  Working on agentic reinforcement learning.
+                </p>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-period">Nov. 2025 – Jun. 2026</span>
+                </div>
+                <h4 class="timeline-org">Tongyi Lab, Alibaba</h4>
+                <p class="timeline-role">Qwen-Image Team</p>
+                <p class="timeline-desc">
+                  Led the reinforcement learning effort for text-to-image and image editing diffusion models.
+                </p>
+                <p class="timeline-advisor">
+                  Advisor: <a href="https://chenfei-wu.github.io/" target="_blank" rel="noopener noreferrer">Dr. Chenfei Wu</a> (Senior Expert)
+                </p>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-period">Sep. 2024 – Sep. 2025</span>
+                </div>
+                <h4 class="timeline-org">Microsoft Research Asia</h4>
+                <p class="timeline-role">Machine Learning Group</p>
+                <p class="timeline-desc">
+                  Studied training schedule design and scaling behaviors of diffusion models by estimating the optimal training loss; developed a formal framework for diffusion modeling on general quotient spaces.
+                </p>
+                <p class="timeline-advisor">
+                  Advisors: <a href="https://changliu00.github.io/" target="_blank" rel="noopener noreferrer">Dr. Chang Liu</a>, Dr. Tianyu He (Senior Researchers)
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Education -->
+          <div class="timeline-block">
+            <h3 class="subsection-heading">Education</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <div class="timeline-marker timeline-marker-current" aria-hidden="true"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-period">2024 – Present</span>
+                </div>
+                <h4 class="timeline-org">Peking University</h4>
+                <p class="timeline-role">Ph.D. Student in Machine Learning</p>
+                <p class="timeline-desc">
+                  School of Intelligence Science and Technology.
+                </p>
+                <p class="timeline-advisor">
+                  Advisor: <a href="https://dihe-pku.github.io/" target="_blank" rel="noopener noreferrer">Prof. Di He</a>
+                </p>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-period">2020 – 2024</span>
+                </div>
+                <h4 class="timeline-org">Peking University</h4>
+                <p class="timeline-role">B.S. in Information and Computing Science</p>
+                <p class="timeline-desc">
+                  School of EECS · Minor in Physics.
+                </p>
+                <p class="timeline-advisor">
+                  Academic Ranking: <strong>4 / 96</strong>
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HONORS & AWARDS ==================== -->
+    <section id="awards" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" aria-hidden="true">04</span>
+          <h2 class="section-title">Honors &amp; Awards</h2>
+        </div>
+
+        <div class="panel-card awards-panel">
+          <ul class="awards-list">
+            <li class="award-row">
+              <span class="award-year">2024</span>
+              <div class="award-info">
+                <span class="award-name">
+                  Excellent College Graduate in Beijing
+                  <span class="inline-pill-prestige">Top 5%</span>
+                </span>
+                <span class="award-issuer">Beijing Municipal Commission of Education</span>
+              </div>
+            </li>
+            <li class="award-row">
+              <span class="award-year">2023</span>
+              <div class="award-info">
+                <span class="award-name">Huatai Securities Scholarship</span>
+                <span class="award-issuer">Peking University · China Securities</span>
+              </div>
+            </li>
+            <li class="award-row">
+              <span class="award-year">2022</span>
+              <div class="award-info">
+                <span class="award-name">Optics Valley Scholarship</span>
+                <span class="award-issuer">Peking University · Optics Valley of China</span>
+              </div>
+            </li>
+            <li class="award-row">
+              <span class="award-year">2021</span>
+              <div class="award-info">
+                <span class="award-name">The Second Prize Scholarship</span>
+                <span class="award-issuer">Peking University</span>
+              </div>
+            </li>
+            <li class="award-row">
+              <span class="award-year">2021–2023</span>
+              <div class="award-info">
+                <span class="award-name">Merit Student</span>
+                <span class="award-issuer">Peking University</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-copy">&copy; 2026 Yixian Xu</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span class="footer-updated">Last updated Dec 2026</span>
+      </div>
+      <div class="footer-right">
+        <a href="mailto:yixianxu050@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=MQ-y1CgAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="https://github.com/xyx050" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top" class="back-to-top" aria-label="Back to top">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
